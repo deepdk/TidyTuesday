@@ -1,6 +1,6 @@
 week 51 - [Reported Treasure Finds](https://github.com/deepdk/TidyTuesday/tree/main/2026/folders/week_51)
 
-![Uploading image.png…]()
+<img width="1080" height="1350" alt="image" src="https://github.com/user-attachments/assets/f0a540c6-8e55-4b6a-ab01-29da85435acb" />
 
 ---
 
