@@ -1,3 +1,81 @@
+week 51 - [Reported Treasure Finds](https://github.com/deepdk/TidyTuesday/tree/main/2026/folders/week_51)
+
+![Uploading image.png…]()
+
+---
+
+week 50 - [Time magazine Person of the Year](https://github.com/deepdk/TidyTuesday/tree/main/2026/folders/week_50)
+
+<img width="1080" height="1350" alt="image" src="https://github.com/user-attachments/assets/4d5b59c4-8a0d-470d-9afe-6c868a347620" />
+
+---
+
+week 49 - [Shelter lifesaving by state in 2025](https://github.com/deepdk/TidyTuesday/tree/main/2026/folders/week_49)
+
+<img width="800" height="1000" alt="image" src="https://github.com/user-attachments/assets/845364b3-ba1a-47ec-a418-3cce6ca11657" />
+
+---
+
+week 47 - [Filming Locations](https://github.com/deepdk/TidyTuesday/tree/main/2026/folders/week_47)
+
+<img width="1080" height="1350" alt="image" src="https://github.com/user-attachments/assets/e7697d08-26fe-4497-9cba-899920f3fddf" />
+
+---
+
+week 45 - [evidence-graded power rankings of fictional characters](https://github.com/deepdk/TidyTuesday/tree/main/2026/folders/week_45)
+
+<img width="1080" height="1350" alt="image" src="https://github.com/user-attachments/assets/4e4b3c12-8cc5-4cab-a020-95e4f694bd27" />
+
+---
+
+week 44 - [Grambank](https://github.com/deepdk/TidyTuesday/tree/main/2026/folders/week_44)
+
+<img width="1080" height="1350" alt="image" src="https://github.com/user-attachments/assets/b36a8c1b-3c31-4b69-8222-a2d9be47d108" />
+
+---
+
+week 43 - [IKEA Sofas and Their Swedish Places](https://github.com/deepdk/TidyTuesday/tree/main/2026/folders/week_43)
+
+<img width="800" height="1000" alt="image" src="https://github.com/user-attachments/assets/35df7600-e7cd-42e2-af24-8a14bde8da58" />
+
+---
+
+week 42 - [Which College Majors Are Safest From AI (and Do They Pay)](https://github.com/deepdk/TidyTuesday/tree/main/2026/folders/week_42)
+
+<img width="785" height="1000" alt="image" src="https://github.com/user-attachments/assets/add28c62-c789-4f45-ad33-9a3a03a40f47" />
+
+---
+
+week 41 - [AmphibiaWeb - Frogs and Toads](https://github.com/deepdk/TidyTuesday/tree/main/2026/folders/week_41)
+
+<img width="1000" height="1000" alt="image" src="https://github.com/user-attachments/assets/3113be60-935e-44d8-b90e-220459ffe5f2" />
+
+---
+
+week 40 - [Avocado Oil Authenticity](https://github.com/deepdk/TidyTuesday/tree/main/2026/folders/week_40)
+
+<img width="1000" height="912" alt="image" src="https://github.com/user-attachments/assets/d941a0a1-2fe9-4c48-969b-02a2f15a2376" />
+
+---
+
+week 38 - [Average share of green areas across cities](https://github.com/deepdk/TidyTuesday/tree/main/2026/folders/week_38)
+
+<img width="789" height="1000" alt="image" src="https://github.com/user-attachments/assets/4ce9ba74-d9f8-48a9-bff1-a4301b0e38d8" />
+
+---
+
+week 36 - [The Cappuccino Index](https://github.com/deepdk/TidyTuesday/tree/main/2026/folders/week_36)
+
+<img width="1008" height="1584" alt="image" src="https://github.com/user-attachments/assets/3f9adf1a-91a7-46a2-be29-df6e21d26197" />
+
+---
+
+week 35 -[World Castles, Fortresses, and Palaces](https://github.com/deepdk/TidyTuesday/tree/main/2026/folders/week_35)
+
+<img width="2345" height="1355" alt="image" src="https://github.com/user-attachments/assets/8246a642-6dc8-42c7-9449-b5518dd2a705" />
+
+---
+
 week 34 - [Country Music Lyric](https://github.com/deepdk/TidyTuesday/tree/main/2026/folders/week_34)
 
 <img width="1677" height="1219" alt="image" src="https://github.com/user-attachments/assets/184cf8bc-d68a-447b-b37c-2034511a42b2" />
