@@ -18,7 +18,7 @@ week 49 - [Shelter lifesaving by state in 2025](https://github.com/deepdk/TidyTu
 
 week 47 - [Filming Locations](https://github.com/deepdk/TidyTuesday/tree/main/2026/folders/week_47)
 
-<img width="1080" height="1350" alt="image" src="https://github.com/user-attachments/assets/e7697d08-26fe-4497-9cba-899920f3fddf" />
+<img width="800" height="1000" alt="image" src="https://github.com/user-attachments/assets/4dd58f54-6755-45e1-997a-196a33d8b592" />
 
 ---
 
