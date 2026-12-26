@@ -1,0 +1,849 @@
+---
+title: "An atlas of stone"
+subtitle: "5,793 castles, fortresses, palaces and ruins"
+author: "Deepali Kank"
+date: 2026-09-01
+format:
+  closeread-html:
+    toc: false
+    embed-resources: false
+    remove-header-space: true
+    cr-section:
+      layout: sidebar-left
+    cr-style:
+      section-background-color: "#101915"
+      narrative-background-color-sidebar: "#f2ecdf"
+      narrative-text-color-sidebar: "#17231d"
+      narrative-background-color-overlay: "rgba(242, 236, 223, 0.96)"
+      narrative-text-color-overlay: "#17231d"
+      narrative-sidebar-width: "minmax(20rem, 0.95fr)"
+      narrative-font-family: "'Source Sans 3', sans-serif"
+      narrative-font-size: "clamp(1rem, 1.2vw, 1.12rem)"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| results: asis
+
+# Packages ---------------------------------------------------------------
+
+library(tidyverse)
+library(jsonlite)
+
+# Data -------------------------------------------------------------------
+
+plot_data <- readr::read_csv("data/raw/world_castles.csv", show_col_types = FALSE) |>
+  filter(!is.na(lat), !is.na(lon)) |>
+  select(
+    name,
+    category,
+    country,
+    lat,
+    lon,
+    year,
+    image,
+    wikipedia,
+    fame_rank
+  )
+
+# Miscs ------------------------------------------------------------------
+
+castle_json <- jsonlite::toJSON(
+  plot_data,
+  dataframe = "rows",
+  auto_unbox = TRUE,
+  na = "null"
+)
+
+cat("<script>window.castleStory = ", castle_json, ";</script>")
+```
+
+```{=html}
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+:root {
+  --ink: #101915;
+  --ink-soft: #1d3027;
+  --paper: #f2ecdf;
+  --paper-deep: #e4dac7;
+  --moss: #45684d;
+  --lichen: #9bb38f;
+  --gold: #d7ad5b;
+  --brick: #b55d46;
+  --sea: #577b82;
+  --muted: #a8b5aa;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+  background: var(--paper);
+}
+
+body .page-columns,
+body main.content {
+  padding: 0 !important;
+}
+
+.cr-section {
+  width: 100%;
+  max-width: 100%;
+}
+
+.cr-section.sidebar-left {
+  grid-template-columns: minmax(20rem, 35%) minmax(0, 65%);
+}
+
+.cr-section .narrative-col {
+  z-index: 3;
+  background: var(--paper);
+  border-right: 1px solid rgba(23, 35, 29, 0.14);
+}
+
+.cr-section .narrative-col .trigger {
+  display: grid;
+  align-items: center;
+  min-height: 94svh;
+  padding: clamp(2rem, 6vw, 5rem);
+}
+
+.cr-section .narrative-col .narrative {
+  padding: 0;
+  color: var(--ink);
+  background: transparent;
+}
+
+.story-step {
+  max-width: 29rem;
+}
+
+.story-step .step-number {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--moss);
+  font: 500 0.68rem/1.2 "DM Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.story-step h1,
+.story-step h2 {
+  margin: 0 0 1rem;
+  color: var(--ink);
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.story-step h1 {
+  font-size: clamp(3rem, 5vw, 5.8rem);
+  line-height: 0.88;
+}
+
+.story-step h2 {
+  font-size: clamp(2rem, 3vw, 3.35rem);
+  line-height: 0.96;
+}
+
+.story-step p {
+  margin: 0.8rem 0 0;
+  color: #33443a;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.55;
+}
+
+.story-step strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.story-photo {
+  margin: 1.5rem 0 0;
+}
+
+.story-photo img {
+  display: block;
+  width: 100%;
+  max-height: 18rem;
+  object-fit: cover;
+  border-radius: 0.2rem;
+  filter: saturate(0.78) contrast(1.04);
+}
+
+.story-photo figcaption {
+  margin-top: 0.5rem;
+  color: #5b6b61;
+  font: 400 0.68rem/1.4 "DM Mono", monospace;
+}
+
+.cr-section .sticky-col,
+.cr-section .sticky-col .sticky-col-stack {
+  min-width: 0;
+  background: var(--ink);
+}
+
+.cr-section .sticky-col .sticky-col-stack .sticky {
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+}
+
+.visual-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.visual-header {
+  position: absolute;
+  top: clamp(1rem, 3vw, 2.6rem);
+  left: clamp(1rem, 4vw, 3.6rem);
+  z-index: 3;
+  max-width: min(32rem, 68%);
+  pointer-events: none;
+}
+
+.visual-header .eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--lichen);
+  font: 500 0.68rem/1.3 "DM Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.visual-header h3 {
+  margin: 0;
+  color: var(--paper);
+  font: 700 clamp(1.8rem, 3.5vw, 3.8rem)/0.94 "Fraunces", Georgia, serif;
+  letter-spacing: -0.045em;
+}
+
+.visual-header .dek {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  font: 400 clamp(0.86rem, 1.15vw, 1rem)/1.4 "Source Sans 3", sans-serif;
+}
+
+#castle-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+#castle-map:active {
+  cursor: grabbing;
+}
+
+.map-key {
+  position: absolute;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 0.35rem 0.8rem;
+  padding: 0.75rem 0.9rem;
+  color: var(--paper);
+  background: rgba(16, 25, 21, 0.88);
+  border: 1px solid rgba(242, 236, 223, 0.18);
+  font: 400 0.65rem/1.2 "DM Mono", monospace;
+}
+
+.map-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.map-key i {
+  width: 0.58rem;
+  height: 0.58rem;
+  border-radius: 50%;
+}
+
+.map-key .rank-key {
+  grid-column: 1 / -1;
+  margin-top: 0.25rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(242, 236, 223, 0.16);
+}
+
+.map-key i.rank-ring {
+  background: transparent;
+  border: 2px solid var(--paper);
+}
+
+.castle-tooltip {
+  position: absolute;
+  z-index: 5;
+  width: min(18rem, calc(100% - 2rem));
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--paper);
+  border-left: 0.3rem solid var(--gold);
+  box-shadow: 0 1rem 2.8rem rgba(0, 0, 0, 0.34);
+  font: 400 0.82rem/1.3 "Source Sans 3", sans-serif;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.castle-tooltip img {
+  display: block;
+  width: 100%;
+  height: 8.5rem;
+  object-fit: cover;
+  background: var(--paper-deep);
+}
+
+.castle-tooltip .tooltip-copy {
+  padding: 0.7rem 0.8rem 0.8rem;
+}
+
+.castle-tooltip strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  font: 700 1.05rem/1.1 "Fraunces", Georgia, serif;
+}
+
+.map-annotation {
+  pointer-events: none;
+}
+
+.annotation-line {
+  fill: none;
+  stroke: rgba(242, 236, 223, 0.82);
+  stroke-width: 1;
+}
+
+.annotation-anchor {
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+
+.annotation-box {
+  fill: rgba(16, 25, 21, 0.94);
+  stroke: rgba(242, 236, 223, 0.34);
+}
+
+.annotation-title {
+  fill: var(--paper);
+  font: 700 13px "Source Sans 3", sans-serif;
+}
+
+.annotation-subtitle {
+  fill: var(--muted);
+  font: 500 10px "DM Mono", monospace;
+}
+
+.source-note {
+  padding: 2rem clamp(1rem, 4vw, 4rem);
+  color: #516158;
+  background: var(--paper);
+  font: 400 0.78rem/1.5 "Source Sans 3", sans-serif;
+}
+
+.source-note a {
+  color: var(--moss);
+}
+
+@media (max-width: 760px) {
+  .cr-section.sidebar-left {
+    grid-template-columns: 1fr;
+  }
+
+  .cr-section .narrative-col {
+    width: calc(100% - 2rem);
+    min-width: 0;
+    margin-inline: 1rem;
+    background: transparent;
+    border-right: 0;
+  }
+
+  .cr-section .narrative-col .trigger {
+    min-height: 92svh;
+    padding: 1rem 0;
+  }
+
+  .cr-section .narrative-col .narrative {
+    padding: 1.1rem;
+    background: rgba(242, 236, 223, 0.96);
+    border-radius: 0.25rem;
+    box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.22);
+  }
+
+  .story-step h1 {
+    font-size: clamp(2.7rem, 15vw, 4.5rem);
+  }
+
+  .story-photo img {
+    max-height: 12rem;
+  }
+
+  .visual-header {
+    max-width: calc(100% - 2rem);
+  }
+
+  .visual-header h3 {
+    font-size: clamp(1.7rem, 9vw, 2.7rem);
+  }
+
+  .visual-header .dek,
+  .map-key {
+    display: none;
+  }
+
+  .map-annotation {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+```
+
+::::::::::: {.cr-section layout="sidebar-left"}
+::: {focus-on="cr-map" data-map-scene="world"}
+```{=html}
+<div class="story-step">
+  <span class="step-number">01 · The world archive</span>
+  <h1>An atlas<br>of stone</h1>
+  <p><strong>5,793</strong> castles, fortresses, palaces and ruins appear across <strong>138 countries</strong>. Colour describes the type of landmark; a white ring marks one of the dataset’s <strong>ten highest fame ranks</strong>.</p>
+  <p>This is not a census of every castle. It is a map of places that have coordinates, photographs and connected Wikipedia records.</p>
+</div>
+```
+:::
+
+::: {focus-on="cr-map" data-map-scene="europe"}
+```{=html}
+<div class="story-step">
+  <span class="step-number">02 · Europe</span>
+  <h2>The archive gathers densely</h2>
+  <p>Now the map centres on Europe. France, Italy and Germany alone contribute <strong>1,050 landmarks</strong>—more than one in six records in the entire dataset.</p>
+  <p>The density is historical, but it is also editorial: these places are extensively photographed, named and linked in Wikidata.</p>
+  <figure class="story-photo">
+    <img src="assets/alhambra.png" alt="The Alhambra palace and fortress complex in Granada, Spain">
+    <figcaption>Alhambra · Granada, Spain · founded 1239</figcaption>
+  </figure>
+</div>
+```
+:::
+
+::: {focus-on="cr-map" data-map-scene="europe-leaders"}
+```{=html}
+<div class="story-step">
+  <span class="step-number">03 · The closest race</span>
+  <h2>Three countries, two records apart</h2>
+  <p><strong>France (351)</strong>, <strong>Italy (350)</strong> and <strong>Germany (349)</strong> are almost perfectly level. Their narrow gap is more striking than any single leader.</p>
+  <figure class="story-photo">
+    <img src="assets/versailles.jpg" alt="Aerial view of the Palace of Versailles in France">
+    <figcaption>Palace of Versailles · France · fame rank 2</figcaption>
+  </figure>
+</div>
+```
+:::
+
+::: {focus-on="cr-map" data-map-scene="great-wall"}
+```{=html}
+<div class="story-step">
+  <span class="step-number">04 · Northern China</span>
+  <h2>The Great Wall comes into view</h2>
+  <p>The map now centres precisely on the <strong>Great Wall of China</strong>, the dataset’s highest-ranked landmark. Nearby Beijing contains the <strong>Forbidden City</strong>, ranked third.</p>
+  <p>The large white rings are not a separate castle type: they flag the ten places with the strongest fame rank, based on language coverage and pageviews.</p>
+  <figure class="story-photo">
+    <img src="assets/great-wall.jpg" alt="The Great Wall of China at Jinshanling">
+    <figcaption>Great Wall of China · fortress · founded around 700 BCE</figcaption>
+  </figure>
+</div>
+```
+:::
+
+::: {focus-on="cr-map" data-map-scene="japan"}
+```{=html}
+<div class="story-step">
+  <span class="step-number">05 · Japan</span>
+  <h2>A dense island archive</h2>
+  <p>Japan ranks fourth with <strong>297 landmarks</strong>. Its points trace the inhabited archipelago, with a visible corridor through Honshu rather than a single dominant capital cluster.</p>
+  <p><strong>Himeji Castle</strong>, founded in 1346, is Japan’s highest-ranked entry and thirteenth worldwide.</p>
+  <figure class="story-photo">
+    <img src="assets/himeji.jpg" alt="Himeji Castle in Japan">
+    <figcaption>Himeji Castle · Japan · fame rank 13</figcaption>
+  </figure>
+</div>
+```
+:::
+
+::: {focus-on="cr-map" data-map-scene="india"}
+```{=html}
+<div class="story-step">
+  <span class="step-number">06 · India</span>
+  <h2>Fortresses form a northern arc</h2>
+  <p>India contributes <strong>156 landmarks</strong>. Many of its most prominent entries cluster across Delhi, Rajasthan and Uttar Pradesh: the Red Fort, Agra Fort, Fatehpur Sikri and Amber Fort.</p>
+  <p>The <strong>Red Fort</strong> is India’s highest-ranked entry and eleventh worldwide.</p>
+  <figure class="story-photo">
+    <img src="assets/red-fort.jpg" alt="The Red Fort in Delhi, India">
+    <figcaption>Red Fort · Delhi, India · founded 1639</figcaption>
+  </figure>
+</div>
+```
+:::
+
+::: {focus-on="cr-map" data-map-scene="fortresses"}
+```{=html}
+<div class="story-step">
+  <span class="step-number">07 · Read the gaps</span>
+  <h2>The map records attention</h2>
+  <p>The final view isolates the dataset’s <strong>1,180 fortresses</strong>. The uneven geography is the insight: absence can mean fewer surviving structures, but it can also mean fewer mapped photographs, names and links.</p>
+  <p>Hover any point to pair its location with its image. Drag or zoom to continue exploring beyond the guided story.</p>
+</div>
+```
+:::
+
+::: {#cr-map}
+```{=html}
+<div class="visual-stage" id="map-stage">
+  <div class="visual-header">
+    <p class="eyebrow">Castlemap · 5,793 landmarks</p>
+    <h3>A world made of thresholds</h3>
+    <p class="dek">Drag to pan · scroll to zoom · hover a landmark for details</p>
+  </div>
+  <svg id="castle-map" role="img" aria-label="Interactive world map of castles, fortresses, palaces and ruins"></svg>
+  <div class="castle-tooltip" aria-hidden="true"></div>
+  <div class="map-key" aria-label="Map category legend">
+    <span><i style="background:#d7ad5b"></i>castle</span>
+    <span><i style="background:#b55d46"></i>fortress</span>
+    <span><i style="background:#577b82"></i>ruin</span>
+    <span><i style="background:#9bb38f"></i>palace</span>
+    <span class="rank-key"><i class="rank-ring"></i>white ring = top 10 fame rank</span>
+  </div>
+</div>
+```
+:::
+:::::::::::
+
+```{=html}
+<div class="source-note">
+  Data: <a href="https://thecastlemap.com/data/">Castlemap — Castles of the World</a>, curated from Wikidata for <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-09-01">TidyTuesday Week 35</a>. The map is an index of documented heritage, not a census of all castles.
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<script>
+(() => {
+  const data = window.castleStory;
+  const palette = {
+    castle: '#d7ad5b',
+    fortress: '#b55d46',
+    ruin: '#577b82',
+    palace: '#9bb38f'
+  };
+  const stage = document.querySelector('#map-stage');
+  const mapSvg = d3.select('#castle-map');
+  const tooltip = d3.select('.castle-tooltip');
+  const mapGroup = mapSvg.append('g');
+  const landGroup = mapGroup.append('g');
+  const pointGroup = mapGroup.append('g');
+  const annotationGroup = mapSvg.append('g').attr('class', 'annotation-layer');
+  let width;
+  let height;
+  let projection;
+  let path;
+  let zoom;
+  let currentTransform = d3.zoomIdentity;
+  let currentAnnotations = [];
+
+  function pointRadius(d) {
+    if (d.fame_rank <= 10) return 8;
+    if (d.fame_rank <= 100) return 5;
+    return 3.2;
+  }
+
+  function pointStroke(d) {
+    return d.fame_rank <= 10 ? '#f2ecdf' : 'rgba(242, 236, 223, 0.001)';
+  }
+
+  function pointStrokeWidth(d) {
+    return d.fame_rank <= 10 ? 1.5 : 6;
+  }
+
+  const sceneSettings = {
+    world: {
+      center: null,
+      scale: 1,
+      highlight: null,
+      eyebrow: 'Castlemap · 5,793 landmarks',
+      title: 'A world made of thresholds',
+      annotations: []
+    },
+    europe: {
+      center: [12, 49],
+      scale: 3.15,
+      highlight: null,
+      eyebrow: 'Europe · the densest cluster',
+      title: '1,050 records in the top three countries',
+      annotations: [
+        { coords: [-3.59, 37.18], title: 'Alhambra', subtitle: 'Spain · fame rank 7', dx: -148, dy: 24 },
+        { coords: [2.12, 48.80], title: 'Versailles', subtitle: 'France · fame rank 2', dx: 28, dy: -68 }
+      ]
+    },
+    'europe-leaders': {
+      center: [8.5, 47.5],
+      scale: 4.45,
+      highlight: null,
+      eyebrow: 'France · Italy · Germany',
+      title: 'Only two records separate them',
+      annotations: [
+        { coords: [2.12, 48.80], title: 'France · 351', subtitle: 'largest country count', dx: -164, dy: -76 },
+        { coords: [12.50, 41.90], title: 'Italy · 350', subtitle: 'one fewer than France', dx: 28, dy: 24 },
+        { coords: [10.75, 47.56], title: 'Germany · 349', subtitle: 'two fewer than France', dx: 34, dy: -74 }
+      ]
+    },
+    'great-wall': {
+      center: [116.75, 40.15],
+      scale: 8.5,
+      highlight: null,
+      eyebrow: 'Northern China · fame ranks 1 and 3',
+      title: 'The Great Wall and Forbidden City',
+      annotations: [
+        { coords: [117.23, 40.42], title: 'Great Wall of China', subtitle: 'fortress · fame rank 1', dx: 34, dy: -84 },
+        { coords: [116.39, 39.92], title: 'Forbidden City', subtitle: 'palace · fame rank 3', dx: -176, dy: 28 }
+      ]
+    },
+    japan: {
+      center: [137.2, 35.5],
+      scale: 7.1,
+      highlight: null,
+      eyebrow: 'Japan · 297 landmarks',
+      title: 'A corridor through the archipelago',
+      annotations: [
+        { coords: [134.69, 34.84], title: 'Himeji Castle', subtitle: 'castle · fame rank 13', dx: -174, dy: -74 },
+        { coords: [135.53, 34.69], title: 'Osaka Castle', subtitle: 'castle · fame rank 35', dx: 30, dy: 26 }
+      ]
+    },
+    india: {
+      center: [77.1, 24.7],
+      scale: 6.15,
+      highlight: null,
+      eyebrow: 'India · 156 landmarks',
+      title: 'A northern arc of forts and palaces',
+      annotations: [
+        { coords: [77.24, 28.66], title: 'Red Fort', subtitle: 'fortress · fame rank 11', dx: 30, dy: -78 },
+        { coords: [78.02, 27.18], title: 'Agra Fort', subtitle: 'fortress · fame rank 25', dx: -174, dy: 24 }
+      ]
+    },
+    fortresses: {
+      center: null,
+      scale: 1,
+      highlight: 'fortress',
+      eyebrow: '1,180 fortresses · all other types dimmed',
+      title: 'The gaps are part of the story',
+      annotations: [
+        { coords: [117.23, 40.42], title: 'Great Wall', subtitle: 'China · fame rank 1', dx: -168, dy: -62 },
+        { coords: [77.24, 28.66], title: 'Red Fort', subtitle: 'India · fame rank 11', dx: 24, dy: 20 },
+        { coords: [23.73, 37.97], title: 'Acropolis', subtitle: 'Greece · fame rank 6', dx: -170, dy: 20 }
+      ]
+    }
+  };
+
+  function sizeMap() {
+    width = Math.max(stage.clientWidth, 320);
+    height = Math.max(stage.clientHeight, 480);
+    mapSvg.attr('viewBox', `0 0 ${width} ${height}`);
+    projection = d3.geoNaturalEarth1().fitSize(
+      [width, height],
+      { type: 'Sphere' }
+    );
+    path = d3.geoPath(projection);
+  }
+
+  function drawMap(land) {
+    sizeMap();
+
+    landGroup
+      .append('path')
+      .datum({ type: 'Sphere' })
+      .attr('d', path)
+      .attr('fill', '#101915');
+
+    landGroup
+      .selectAll('path.country')
+      .data(land.features)
+      .join('path')
+      .attr('class', 'country')
+      .attr('d', path)
+      .attr('fill', '#20362c')
+      .attr('stroke', '#5b755f')
+      .attr('stroke-width', 0.45);
+
+    pointGroup
+      .selectAll('circle')
+      .data(data)
+      .join('circle')
+      .attr('data-name', d => d.name)
+      .attr('cx', d => projection([d.lon, d.lat])[0])
+      .attr('cy', d => projection([d.lon, d.lat])[1])
+      .attr('r', pointRadius)
+      .attr('fill', d => palette[d.category])
+      .attr('fill-opacity', d => d.fame_rank <= 100 ? 0.95 : 0.58)
+      .attr('stroke', pointStroke)
+      .attr('stroke-width', pointStrokeWidth)
+      .style('cursor', 'pointer')
+      .on('pointerenter', (event, d) => {
+        const year = d.year ? ` · founded ${d.year}` : '';
+        tooltip
+          .html(`<img src="${d.image}" alt="Photograph of ${d.name}" onerror="this.style.display='none'"><div class="tooltip-copy"><strong>${d.name}</strong>${d.category} · ${d.country}${year}<br>fame rank ${d.fame_rank.toLocaleString()}</div>`)
+          .style('opacity', 1)
+          .attr('aria-hidden', 'false');
+      })
+      .on('pointermove', event => {
+        const bounds = stage.getBoundingClientRect();
+        tooltip
+          .style('left', `${Math.max(12, Math.min(event.clientX - bounds.left + 16, width - 304))}px`)
+          .style('top', `${Math.max(12, Math.min(event.clientY - bounds.top - 80, height - 230))}px`);
+      })
+      .on('pointerleave', () => {
+        tooltip.style('opacity', 0).attr('aria-hidden', 'true');
+      });
+
+    zoom = d3
+      .zoom()
+      .scaleExtent([1, 12])
+      .on('zoom', event => {
+        currentTransform = event.transform;
+        mapGroup.attr('transform', currentTransform);
+        pointGroup
+          .selectAll('circle')
+          .attr('r', d => pointRadius(d) / currentTransform.k)
+          .attr('stroke-width', d => pointStrokeWidth(d) / currentTransform.k);
+        updateAnnotations();
+      });
+
+    mapSvg.call(zoom).on('dblclick.zoom', null);
+  }
+
+  function sceneTransform(settings) {
+    if (!settings.center) return d3.zoomIdentity;
+    const [x, y] = projection(settings.center);
+    return d3.zoomIdentity
+      .translate(width / 2, height / 2)
+      .scale(settings.scale)
+      .translate(-x, -y);
+  }
+
+  function updateAnnotations() {
+    const groups = annotationGroup
+      .selectAll('g.map-annotation')
+      .data(currentAnnotations, d => d.title)
+      .join(
+        enter => {
+          const group = enter.append('g').attr('class', 'map-annotation');
+          group.append('path').attr('class', 'annotation-line');
+          group.append('circle').attr('class', 'annotation-anchor').attr('r', 4);
+          group.append('rect').attr('class', 'annotation-box').attr('width', 152).attr('height', 48).attr('rx', 3);
+          group.append('text').attr('class', 'annotation-title');
+          group.append('text').attr('class', 'annotation-subtitle');
+          return group;
+        },
+        update => update,
+        exit => exit.remove()
+      );
+
+    groups.each(function(d) {
+      const anchor = currentTransform.apply(projection(d.coords));
+      const boxX = d.dx;
+      const boxY = d.dy;
+      const group = d3.select(this).attr('transform', `translate(${anchor[0]},${anchor[1]})`);
+      group.select('.annotation-line').attr('d', `M0,0 L${boxX + 76},${boxY + 24}`);
+      group.select('.annotation-box').attr('x', boxX).attr('y', boxY);
+      group.select('.annotation-title').attr('x', boxX + 10).attr('y', boxY + 19).text(d.title);
+      group.select('.annotation-subtitle').attr('x', boxX + 10).attr('y', boxY + 36).text(d.subtitle);
+    });
+  }
+
+  function showMapScene(scene) {
+    if (!zoom || !width || !height) return;
+
+    const settings = sceneSettings[scene] || sceneSettings.world;
+    currentAnnotations = settings.annotations;
+    d3.select('.visual-header .eyebrow').text(settings.eyebrow);
+    d3.select('.visual-header h3').text(settings.title);
+
+    pointGroup
+      .selectAll('circle')
+      .transition()
+      .duration(550)
+      .attr('fill-opacity', d => {
+        if (!settings.highlight) return d.fame_rank <= 100 ? 0.95 : 0.58;
+        return d.category === settings.highlight ? 0.92 : 0.055;
+      });
+
+    mapSvg
+      .transition()
+      .duration(950)
+      .call(zoom.transform, sceneTransform(settings))
+      .on('end', updateAnnotations);
+  }
+
+  d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+    .then(world => {
+      drawMap(topojson.feature(world, world.objects.countries));
+
+      const mapTriggers = document.querySelectorAll('[data-map-scene]');
+      let activeScene = null;
+      let framePending = false;
+
+      function updateActiveScene() {
+        framePending = false;
+        const viewportCenter = window.innerHeight / 2;
+        const nearest = [...mapTriggers]
+          .map(trigger => {
+            const bounds = trigger.getBoundingClientRect();
+            return {
+              trigger,
+              distance: Math.abs((bounds.top + bounds.bottom) / 2 - viewportCenter)
+            };
+          })
+          .sort((a, b) => a.distance - b.distance)[0]?.trigger;
+
+        const nextScene = nearest?.dataset.mapScene;
+        if (nextScene && nextScene !== activeScene) {
+          activeScene = nextScene;
+          showMapScene(activeScene);
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!framePending) {
+          framePending = true;
+          window.requestAnimationFrame(updateActiveScene);
+        }
+      }, { passive: true });
+
+      updateActiveScene();
+    });
+})();
+</script>
+```
